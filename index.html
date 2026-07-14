@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Display Tool</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
+        #display-text { font-size: 24px; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="display-text">Loading text...</div>
+
+    <script>
+        // 1. Get the parameters from the URL (e.g., ?mytext=Hello)
+        const urlParams = new URLSearchParams(window.location.search);
+        const textToShow = urlParams.get('mytext');
+
+        // 2. Display the text on the screen
+        if (textToShow) {
+            document.getElementById('display-text').innerText = decodeURIComponent(textToShow);
+        } else {
+            document.getElementById('display-text').innerText = "No text provided in URL.";
+        }
+    </script>
+</body>
+</html>
